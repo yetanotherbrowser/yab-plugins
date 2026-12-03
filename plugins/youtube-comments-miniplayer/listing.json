@@ -1,0 +1,9 @@
+{
+  "name": "Mini Player for Comments",
+  "intent": "On YouTube, when I scroll down a video page to read the comments, keep the video playing in a small player in the bottom-right corner, with a button to close it. Not in theater mode or full screen.",
+  "host": "youtube.com",
+  "by": "gjelbrim",
+  "picks": false,
+  "preview": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+  "added": "2026-12-03"
+}

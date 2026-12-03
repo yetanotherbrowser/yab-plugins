@@ -1,0 +1,70 @@
+/* Mini Player for Comments */
+
+/* Pin the player to the bottom-right corner while in mini mode. */
+html.yab-mini ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-inner > #player-container {
+  position: fixed !important;
+  top: auto !important;
+  left: auto !important;
+  right: 24px !important;
+  bottom: 24px !important;
+  width: 420px !important;
+  height: 236px !important;
+  z-index: 2100 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Make the player fill the mini box. */
+html.yab-mini ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-inner > #player-container #ytd-player,
+html.yab-mini ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-inner > #player-container #ytd-player > #container,
+html.yab-mini ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-inner > #player-container #movie_player {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 12px !important;
+}
+
+/* Override the video's inline size so it scales with the mini box. */
+html.yab-mini ytd-watch-flexy:not([theater]):not([fullscreen]) #movie_player .html5-video-container,
+html.yab-mini ytd-watch-flexy:not([theater]):not([fullscreen]) #movie_player video {
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  object-fit: contain !important;
+}
+
+/* Keep the control bar inside the mini box. */
+html.yab-mini ytd-watch-flexy:not([theater]):not([fullscreen]) #movie_player .ytp-chrome-bottom {
+  width: calc(100% - 24px) !important;
+  left: 12px !important;
+}
+
+/* Close button: hidden unless the mini player is showing. */
+#yab-mini-close {
+  display: none;
+}
+
+html.yab-mini.yab-mini-on #yab-mini-close {
+  display: flex;
+  position: fixed;
+  right: 32px;
+  bottom: 268px;
+  z-index: 2101;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+html.yab-mini.yab-mini-on #yab-mini-close:hover {
+  background: rgba(0, 0, 0, 0.95);
+}
