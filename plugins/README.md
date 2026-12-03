@@ -83,6 +83,7 @@ node scripts/try-service.mjs github-release-watch --storage '{"repos":[{"repo":"
 | `youtube-sponsor-skip` | Skips SponsorBlock's sponsor, intro, outro and self-promotion segments, with a short note and Undo | sponsor.ajay.app (by a 4-character hash prefix of the video id) |
 | `youtube-dislikes` | Return YouTube Dislike's estimate beside the dislike button | returnyoutubedislikeapi.com |
 | `youtube-player-defaults` | Remembered speed (`[` and `]`), highest or last chosen quality, theater mode, "Continue watching?" answered | |
+| `youtube-comments-miniplayer` | The video keeps playing in a small corner player while you scroll down to the comments, with a close button | |
 | `youtube-no-autoplay` | No channel trailers, hover previews or next video by themselves | |
 | `x-reply-filter` | Folds replies from paid blue checks and handles ending in five digits behind "N hidden · Show" | |
 | `x-open-following` | Home opens on Following | |
