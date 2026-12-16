@@ -1,0 +1,20 @@
+[data-app-frame]:has(main [data-pinned-timeline="for-you"][aria-selected="true"]) {
+  max-inline-size: none !important;
+}
+
+[data-app-frame] > div:has(> div > main [data-pinned-timeline="for-you"][aria-selected="true"]) {
+  grid-template-columns: auto minmax(0, 1fr) !important;
+}
+
+[data-app-frame] > div > div:has(> main [data-pinned-timeline="for-you"][aria-selected="true"]) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+main:has([data-pinned-timeline="for-you"][aria-selected="true"]) {
+  --x-timeline-max-width: none;
+  max-inline-size: none !important;
+}
+
+main:has([data-pinned-timeline="for-you"][aria-selected="true"]) + aside {
+  display: none !important;
+}
