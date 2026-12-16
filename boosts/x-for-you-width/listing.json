@@ -1,0 +1,9 @@
+{
+  "name": "X For You Width",
+  "intent": "Create a boost for x.com: for you tab only with width is fit for the display.",
+  "host": "x.com",
+  "by": "square-story",
+  "picks": false,
+  "preview": "https://x.com/home",
+  "added": "2026-12-17"
+}
