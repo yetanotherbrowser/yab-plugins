@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>whichprogram</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="domains.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header><span>which<strong>program</strong></span><small id="date"></small></header>
+    <h1 id="heading"></h1>
+    <p id="note"></p>
+    <form autocomplete="off">
+      <label id="label" for="url"></label>
+      <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off"
+             autocorrect="off" spellcheck="false" placeholder="shopify.com" aria-describedby="hint">
+      <div class="controls">
+        <button id="check" type="submit"></button>
+        <button id="clear" type="button"></button>
+      </div>
+    </form>
+    <div role="status" aria-live="polite" aria-atomic="true">
+      <section id="result" hidden>
+        <div id="domain"></div>
+        <h2 id="status"></h2>
+        <p id="detail"></p>
+      </section>
+    </div>
+    <p id="hint"></p>
+  </main>
+</body>
+</html>

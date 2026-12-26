@@ -1,0 +1,71 @@
+:root {
+  color-scheme: dark;
+  --ink: #0b0d12;
+  --text: #edeff4;
+  --muted: #9ba3b4;
+  --line: #262b36;
+  --panel: #13161d;
+  --lime: #c8f250;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+main { margin: 0 auto; max-width: 560px; padding: 18px }
+header, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+header {
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+header span, strong { font-size: 19px; font-weight: 750; letter-spacing: -.8px }
+strong { color: var(--lime) }
+small, p { font-size: 14px; color: var(--muted) }
+h1, h2 { font-weight: 700; line-height: 1.24; letter-spacing: -.6px; margin: 0 }
+h1 { font-size: clamp(22px, 5vw, 29px); margin-top: 24px }
+h2 { font-size: 20px; color: var(--tone) }
+p { margin: 6px 0 0 }
+label { display: block; font-size: 14px; margin: 22px 0 6px }
+input, .controls button {
+  min-height: 44px;
+  color: inherit;
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 9px 12px;
+  border: 1px solid #6b7386;
+  font: inherit;
+}
+input { width: 100%; min-width: 0 }
+input::placeholder { color: var(--muted) }
+.controls { margin-top: 12px }
+.controls button { cursor: pointer; flex: 1 auto; font-size: 15px; font-weight: 650 }
+.controls #check { color: var(--ink); background: var(--lime); border-color: var(--lime); flex-grow: 3 }
+.controls button:hover { filter: brightness(1.09) }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px }
+section {
+  --tone: var(--text);
+  margin-top: 22px;
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+#domain { color: var(--muted); font: 14px/1.4 ui-monospace, monospace }
+#domain:not(:empty) { margin-bottom: 7px }
+[data-state="found"] { --tone: var(--lime) }
+[data-state="closed"], [data-state="invalid"] { --tone: #ff7a70 }
+[data-state="unknown"], [data-state="paused"] { --tone: #f2c450 }
+#hint { margin-top: 18px; font-size: 13px }
+
+@media (max-width: 360px), (max-height: 580px) {
+  main { padding: 14px }
+  header { gap: 5px; padding-bottom: 10px }
+  small { font-size: 12px }
+  h1, label, section { margin-top: 14px }
+  section { padding: 12px }
+  #hint { margin-top: 12px }
+}
