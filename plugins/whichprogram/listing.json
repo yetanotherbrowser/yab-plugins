@@ -1,0 +1,9 @@
+{
+  "name": "whichprogram",
+  "intent": "Check a domain or website address against the local affiliate program catalog. Tell me if a program was found, closed or paused, if its status is unknown, or if the site has no entry. Keep the address on my device.",
+  "host": "whichprogram.com",
+  "by": "whichprogram",
+  "picks": false,
+  "preview": "https://www.whichprogram.com/en",
+  "added": "2026-12-26"
+}

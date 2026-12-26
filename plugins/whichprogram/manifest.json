@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "whichprogram",
+  "version": "1.0.3",
+  "description": "Check a website for an affiliate program offline. Paste its address to look up its status.",
+  "yab": {
+    "app": "app/index.html"
+  }
+}
