@@ -27,24 +27,28 @@ const text = {
   }
 };
 
+// URL parsing can silently remove line breaks or interpret a backslash as a slash.
+const unsafeText = /[\p{Cc}\u2028\u2029\\]/u;
+
 function checkDomain(raw) {
   const invalid = {state: 'invalid', host: ''};
   const value = raw.trim();
-  if (!value || /[\u0000-\u001f\u007f\\]/.test(value)) return invalid;
-  const full = /^https?:\/\//i.test(value);
-  if (!full && !value.startsWith('//') && /^[a-z][a-z0-9+.-]*:/i.test(value) &&
-      !/^[^:/?#]+\.[^:/?#]+:\d+(?:[/?#]|$)/.test(value)) return invalid;
+  if (!value || unsafeText.test(value)) return invalid;
+  // Read only the host and port. Never interpret another scheme as a website.
+  const address = value.replace(/^(?:https?:)?\/\//i, '');
+  const authority = address.split(/[/?#]/, 1)[0];
+  if (!authority || /[\s@]/u.test(authority) || authority.endsWith(':')) return invalid;
   let url;
   try {
-    const target = full ? value : value.startsWith('//') ? 'https:' + value : 'https://' + value;
-    if (!/^https?:\/\/[^/]/i.test(target) || /^https?:\/\/[^/?#]*@/i.test(target)) return invalid;
-    url = new URL(target);
+    url = new URL('https://' + authority);
   } catch {
     return invalid;
   }
   if (url.username || url.password) return invalid;
   // Keep the full hostname in the input so a second check sees the same address.
   const input = url.hostname.replace(/\.$/, '');
+  // URL has validated bracketed IPv6 addresses. The index contains DNS names.
+  if (input.startsWith('[')) return {state: 'missing', host: input, input};
   const host = input.replace(/^www\./, '');
   if (!host.includes('.') || host.length > 253 ||
       host.split('.').some(piece => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(piece))) return invalid;
@@ -87,14 +91,27 @@ function resetResult() {
   delete result.dataset.state;
 }
 field.addEventListener('input', resetResult);
-// A single-line input would join multiple lines into a different address.
-field.addEventListener('paste', event => {
-  const pasted = event.clipboardData?.getData('text/plain') || '';
-  if (/[\r\n\u2028\u2029]/.test(pasted.trim())) {
+// Check the proposed edit before the single-line field can join two lines.
+function guardInsertion(event) {
+  const source = event.clipboardData ?? event.dataTransfer;
+  const text = source?.getData('text/plain') || source?.getData('text/uri-list') || '';
+  if (!unsafeText.test(text)) return;
+
+  // A drop can land anywhere, independent of the current selection.
+  const value = field.value;
+  let edit = text;
+  if (event.type === 'paste') {
+    edit = (value.slice(0, field.selectionStart) + text + value.slice(field.selectionEnd)).trim();
+  } else if (!value) {
+    edit = text.trim();
+  }
+  if (unsafeText.test(edit)) {
     event.preventDefault();
     showResult({state: 'invalid', host: ''});
   }
-});
+}
+field.addEventListener('paste', guardInsertion);
+field.addEventListener('drop', guardInsertion);
 get('clear').addEventListener('click', () => {
   field.value = '';
   resetResult();
